@@ -1,0 +1,23 @@
+﻿@startuml
+|Reviewer|
+start
+:Login to System;
+:View Allocated Papers;
+:Select Paper to Review;
+:Download/Read Paper;
+:Enter Grade (0-5);
+:Write Comments & Justification;
+if (Submit Review?) then (yes)
+    :Submit Review;
+    |System|
+    :Mark Review Complete;
+    :Remove from Pending List;
+    stop
+else (No)
+    |System|
+    :Save Draft;
+    :Suspend Review;
+    :Allow Resume Later;
+    stop
+endif
+@enduml

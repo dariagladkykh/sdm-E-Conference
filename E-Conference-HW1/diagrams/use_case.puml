@@ -1,0 +1,48 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Author" as Author
+actor "Reviewer" as Reviewer
+actor "Conference Organizer" as Organizer
+actor "System Automation" as System
+
+package "E-Conference Business System" {
+    
+    usecase "Register Account" as UC01
+    usecase "Submit Paper" as UC02
+    usecase "View Submission Status" as UC03
+    usecase "Select Track" as UC04
+    usecase "Review Paper" as UC05
+    usecase "Suspend/Resume Review" as UC06
+    usecase "Allocate Papers" as UC07
+    usecase "Monitor Progress" as UC08
+    usecase "Validate Acceptance List" as UC09
+    
+    usecase "Send Notifications" as UC10
+    usecase "Calculate Grades" as UC11
+    usecase "Enforce Deadlines" as UC12
+}
+
+Author --> UC01
+Author --> UC02
+Author --> UC03
+Reviewer --> UC01
+Reviewer --> UC04
+Reviewer --> UC05
+Reviewer --> UC06
+Organizer --> UC07
+Organizer --> UC08
+Organizer --> UC09
+
+System --> UC10
+System --> UC11
+System --> UC12
+
+UC02 ..> UC12 : <<include>>
+UC05 ..> UC06 : <<extend>>
+UC07 ..> UC11 : <<include>>
+UC09 ..> UC11 : <<include>>
+UC09 ..> UC10 : <<include>>
+
+@enduml

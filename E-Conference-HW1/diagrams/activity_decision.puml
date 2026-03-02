@@ -1,0 +1,22 @@
+﻿@startuml
+|System|
+start
+:Date = July 16;
+:Retrieve All Papers with Reviews;
+partition "For Each Paper" {
+    :Calculate Average Grade;
+    if (Avg Grade >= 3?) then (yes)
+        :Add to Ranking List;
+    else (No)
+        :Mark as Rejected;
+        :Send Rejection Email;
+    endif
+}
+partition "For Each Track" {
+    :Sort Papers (Descending Grade);
+    :Select Top 20;
+    :Mark as Accepted;
+    :Send Acceptance Email;
+}
+stop
+@enduml

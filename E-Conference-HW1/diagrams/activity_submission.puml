@@ -1,0 +1,27 @@
+﻿@startuml
+|Author|
+start
+:Login to System;
+if (Date <= June 15?) then (yes)
+    :Select Track;
+    :Upload Paper File;
+    :Enter Metadata (Title, Abstract);
+    |System|
+    if (Page Count Valid? (4 or 8)) then (yes)
+        if (Main Author Limit OK?) then (yes)
+            :Save Paper to Database;
+            :Send Confirmation Email;
+            stop
+        else (No)
+            :Reject Submission (Limit Exceeded);
+            stop
+        endif
+    else (No)
+        :Request Correction;
+        stop
+    endif
+else (No)
+    :Reject Submission (Deadline Passed);
+    stop
+endif
+@enduml

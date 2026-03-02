@@ -1,0 +1,101 @@
+﻿@startuml
+class User {
+    -userID: String
+    -email: String
+    -password: String
+    -name: String
+    -institution: String
+    +login(): Boolean
+    +updateProfile(): void
+}
+
+class Author {
+    -authorID: String
+    +submitPaper(p: Paper): Boolean
+    +viewStatus(): void
+}
+
+class Reviewer {
+    -reviewerID: String
+    -chosenTrack: Track
+    +selectTrack(t: Track): void
+    +reviewPaper(p: Paper): Review
+    +saveDraft(): void
+}
+
+class Conference {
+    -conferenceID: String
+    -name: String
+    -year: Integer
+    -submissionDeadline: Date
+    -notificationDate: Date
+    +isActive(): Boolean
+}
+
+class Track {
+    -trackID: String
+    -name: String
+    -maxAcceptances: Integer
+    +getAcceptedPapers(): List
+}
+
+class Paper {
+    -paperID: String
+    -title: String
+    -abstract: String
+    -content: File
+    -type: Enum {LONG, SHORT}
+    -status: Enum {SUBMITTED, REVIEW, ACCEPTED, REJECTED}
+    -submissionDate: Date
+    +getPageCount(): Integer
+    +calculateAverage(): Double
+}
+
+class Review {
+    -reviewID: String
+    -grade: Integer
+    -comments: String
+    -status: Enum {DRAFT, SUBMITTED}
+    +validateGrade(): Boolean
+    +submit(): void
+}
+
+class Notification {
+    -notificationID: String
+    -type: Enum {CONFIRM, DECISION}
+    -content: String
+    +send(): void
+}
+
+User <|-- Author
+User <|-- Reviewer
+
+Author "1" -- "1..*" Paper : submits >
+Paper "1" -- "1" Track : belongs to >
+Conference "1" -- "5" Track : contains >
+
+Paper "1" -- "2..3" Review : evaluated by >
+Review "1" -- "1" Reviewer : written by >
+Review "1" -- "1" Paper : targets >
+
+Paper "1" -- "1" Author : main author >
+Author "1" -- "0..*" Paper : secondary author >
+
+User "1" -- "0..*" Notification : receives >
+
+note right of Author
+  Constraint: Max 1 paper
+  as main author per track
+end note
+
+note right of Review
+  Constraint: Grade 0-5
+  Reviewer != Author
+end note
+
+note right of Track
+  Constraint: Top 20
+  accepted per track
+end note
+
+@enduml
