@@ -1,0 +1,32 @@
+@startuml seq_add_person
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+  ParticipantBackgroundColor #FFF3E0
+  LifeLineBackgroundColor #FFD9B3
+}
+title Sequence Diagram - Add Person (Design Level)
+
+participant "main: Main" as main
+participant "addrDAO: AddressDAO" as addrDAO
+participant "personDAO: PersonDAO" as personDAO
+participant "cardDAO: CreditCardDAO" as cardDAO
+participant "db: DBConnection" as db
+
+main -> addrDAO : insert(address)
+addrDAO -> db : getConnection()
+db --> addrDAO : connection
+addrDAO -> addrDAO : prepareStatement(INSERT)
+addrDAO --> main : addressId
+
+main -> personDAO : insert(person)
+personDAO -> db : getConnection()
+db --> personDAO : connection
+personDAO -> personDAO : prepareStatement(INSERT with addressId)
+personDAO --> main : personId
+
+main -> cardDAO : insert(creditCard)
+cardDAO -> db : getConnection()
+db --> cardDAO : connection
+cardDAO -> cardDAO : prepareStatement(INSERT with personId)
+cardDAO --> main : cardId
+@enduml

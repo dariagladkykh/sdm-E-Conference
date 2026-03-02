@@ -1,0 +1,101 @@
+@startuml design_class_diagram
+skinparam backgroundColor #FAFAFA
+skinparam class {
+  BackgroundColor #FFF3E0
+  BorderColor #E65100
+  HeaderBackgroundColor #E65100
+  HeaderFontColor white
+}
+title Design Class Diagram
+
+class Person {
+  -id: int
+  +name: String
+  +birthDate: LocalDate
+  +job: String
+  -address: Address
+  -creditCards: List<CreditCard>
+  +getAddress(): Address
+  +getCreditCards(): List<CreditCard>
+  +addCreditCard(card: CreditCard): void
+}
+
+class Address {
+  -id: int
+  +street: String
+  +city: String
+  +country: String
+}
+
+class CreditCard {
+  -id: int
+  +IBAN: String
+  +amount: double
+}
+
+interface DAO<T> {
+  +insert(obj: T): void
+  +findById(id: int): T
+  +findAll(): List<T>
+  +update(obj: T): void
+  +delete(id: int): void
+}
+
+class PersonDAO {
+  -connection: Connection
+  +insert(p: Person): void
+  +findById(id: int): Person
+  +findAll(): List<Person>
+  +update(p: Person): void
+  +delete(id: int): void
+}
+
+class AddressDAO {
+  -connection: Connection
+  +insert(a: Address): void
+  +findById(id: int): Address
+  +findAll(): List<Address>
+  +update(a: Address): void
+  +delete(id: int): void
+}
+
+class CreditCardDAO {
+  -connection: Connection
+  +insert(c: CreditCard): void
+  +findById(id: int): CreditCard
+  +findAll(): List<CreditCard>
+  +update(c: CreditCard): void
+  +delete(id: int): void
+}
+
+class DBConnection {
+  -instance: DBConnection
+  -connection: Connection
+  +getInstance(): DBConnection
+  +getConnection(): Connection
+}
+
+class Main {
+  +main(args: String[]): void
+}
+
+class StepThread {
+  -threadId: long
+  -totalSteps: int
+  +run(): void
+}
+
+DAO <|.. PersonDAO
+DAO <|.. AddressDAO
+DAO <|.. CreditCardDAO
+Person "1" --> "1" Address
+Person "1" --> "0..*" CreditCard
+PersonDAO --> DBConnection
+AddressDAO --> DBConnection
+CreditCardDAO --> DBConnection
+Main --> PersonDAO
+Main --> AddressDAO
+Main --> CreditCardDAO
+Main --> StepThread
+StepThread --|> Thread
+@enduml

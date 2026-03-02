@@ -1,0 +1,31 @@
+@startuml domain_model
+skinparam backgroundColor #FAFAFA
+skinparam class {
+  BackgroundColor #EEF3FF
+  BorderColor #5B6EAE
+  HeaderBackgroundColor #5B6EAE
+  FontColor white
+  HeaderFontColor white
+}
+title Domain Model - Credit Card Management System
+
+class Person {
+  +name: String
+  +birthDate: LocalDate
+  +job: String
+}
+
+class Address {
+  +street: String
+  +city: String
+  +country: String
+}
+
+class CreditCard {
+  +IBAN: String
+  +amount: double
+}
+
+Person "1" --> "1" Address : lives at
+Person "1" --> "0..*" CreditCard : owns
+@enduml

@@ -1,0 +1,49 @@
+@startuml architecture
+skinparam backgroundColor #FAFAFA
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #5B6EAE
+}
+skinparam package {
+  BackgroundColor #F8F8FF
+  BorderColor #999
+}
+title Software Architecture - Layered Architecture
+
+package "Presentation Layer" {
+  component [Main.java\n(Console UI)] as main
+}
+
+package "Business / Thread Layer" {
+  component [StepThread] as thread
+}
+
+package "DAO Layer" {
+  component [PersonDAO] as pdao
+  component [AddressDAO] as adao
+  component [CreditCardDAO] as cdao
+}
+
+package "Model Layer" {
+  component [Person] as person
+  component [Address] as address
+  component [CreditCard] as card
+}
+
+package "Infrastructure Layer" {
+  component [DBConnection\n(Singleton)] as dbconn
+  database [MySQL / H2\nDatabase] as db
+}
+
+main --> pdao
+main --> adao
+main --> cdao
+main --> thread
+pdao --> person
+adao --> address
+cdao --> card
+pdao --> dbconn
+adao --> dbconn
+cdao --> dbconn
+dbconn --> db
+@enduml

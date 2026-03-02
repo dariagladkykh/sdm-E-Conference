@@ -1,0 +1,32 @@
+@startuml activity_review
+skinparam backgroundColor #FAFAFA
+skinparam activity {
+  BackgroundColor #EEF3FF
+  BorderColor #5B6EAE
+}
+title Activity Diagram - Account Review Process
+
+|Customer|
+start
+:Log in to system;
+:Select account to review;
+
+|System|
+:Load Person data from DB;
+:Load linked CreditCards;
+:Load Address data;
+
+|Customer|
+:View account details;
+if (Request changes?) then (yes)
+  :Submit update request;
+  |Employee|
+  :Validate update request;
+  :Update database record;
+  |Customer|
+  :Receive confirmation;
+else (no)
+  :No action required;
+endif
+stop
+@enduml

@@ -1,0 +1,21 @@
+@startuml ssd_load_persons
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+  ActorBackgroundColor #EEF3FF
+  ParticipantBackgroundColor #EEF3FF
+  LifeLineBackgroundColor #D0DAFA
+}
+title System Sequence Diagram - Load All Persons
+
+actor User
+participant ":Application" as app
+participant ":PersonDAO" as dao
+database "Database" as db
+
+User -> app : start()
+app -> dao : getAllPersons()
+dao -> db : SELECT * FROM person JOIN address JOIN creditcard
+db --> dao : ResultSet
+dao --> app : ArrayList<Person>
+app --> User : display persons list
+@enduml

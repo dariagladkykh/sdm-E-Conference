@@ -1,0 +1,22 @@
+@startuml statechart_thread
+skinparam backgroundColor #FAFAFA
+skinparam state {
+  BackgroundColor #EEF3FF
+  BorderColor #5B6EAE
+  StartColor #5B6EAE
+  EndColor #5B6EAE
+}
+title Statechart Diagram - StepThread Object
+
+[*] --> Created : new StepThread(id, steps)
+
+Created --> Running : start()
+
+Running --> Sleeping : print state\n+ sleep(random 10-1000ms)
+Sleeping --> Running : wake up [currentStep < totalSteps]
+Sleeping --> Stopped : wake up [currentStep == totalSteps]
+
+Running --> Stopped : interrupted
+
+Stopped --> [*] : print "has stopped executing"
+@enduml

@@ -1,0 +1,33 @@
+@startuml use_case
+left to right direction
+skinparam actorStyle awesome
+skinparam backgroundColor #FAFAFA
+skinparam usecase {
+  BackgroundColor #E8F8E8
+  BorderColor #3A7A3A
+}
+title Software Use Case Diagram
+
+actor "User" as user
+actor "Database" as db <<system>>
+
+rectangle "Java Application" {
+  usecase "Load All Persons" as UC1
+  usecase "Display Person List" as UC2
+  usecase "Add New Person" as UC3
+  usecase "Add Address" as UC4
+  usecase "Add Credit Card" as UC5
+  usecase "Validate Input" as UC6
+  usecase "Persist to DB" as UC7
+}
+
+user --> UC1
+user --> UC2
+user --> UC3
+UC3 .> UC4 : <<include>>
+UC3 .> UC5 : <<include>>
+UC3 .> UC6 : <<include>>
+UC3 .> UC7 : <<include>>
+UC1 --> db
+UC7 --> db
+@enduml

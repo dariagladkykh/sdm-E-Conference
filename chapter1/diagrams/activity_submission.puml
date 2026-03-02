@@ -1,0 +1,31 @@
+@startuml activity_submission
+skinparam backgroundColor #FAFAFA
+skinparam activity {
+  BackgroundColor #EEF3FF
+  BorderColor #5B6EAE
+}
+title Activity Diagram - New Person & Card Submission
+
+start
+:User opens Java application;
+:User enters Person details\n(name, birthDate, job);
+:User enters Address details\n(city, country);
+:User enters CreditCard details\n(IBAN, amount);
+fork
+  :Validate Person fields;
+fork again
+  :Validate Address fields;
+fork again
+  :Validate CreditCard fields;
+end fork
+if (All fields valid?) then (yes)
+  :Insert Address via AddressDAO;
+  :Insert Person via PersonDAO\n(with address FK);
+  :Insert CreditCard via CreditCardDAO\n(with person FK);
+  :Confirm success to user;
+else (no)
+  :Show validation errors;
+  :Return to input form;
+endif
+stop
+@enduml

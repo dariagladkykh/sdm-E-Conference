@@ -1,0 +1,30 @@
+@startuml ssd_add_person
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+  ActorBackgroundColor #EEF3FF
+  ParticipantBackgroundColor #EEF3FF
+}
+title System Sequence Diagram - Add New Person
+
+actor User
+participant ":Application" as app
+participant ":AddressDAO" as adao
+participant ":PersonDAO" as pdao
+participant ":CreditCardDAO" as cdao
+database "Database" as db
+
+User -> app : enterPersonData(name, birthDate, job)
+User -> app : enterAddressData(street, city, country)
+User -> app : enterCardData(IBAN, amount)
+app -> app : validate(data)
+app -> adao : insert(address)
+adao -> db : INSERT INTO address ...
+db --> adao : addressId
+app -> pdao : insert(person, addressId)
+pdao -> db : INSERT INTO person ...
+db --> pdao : personId
+app -> cdao : insert(creditCard, personId)
+cdao -> db : INSERT INTO creditcard ...
+db --> cdao : OK
+app --> User : "Person added successfully"
+@enduml

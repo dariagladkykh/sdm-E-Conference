@@ -1,0 +1,37 @@
+@startuml activity_decision
+skinparam backgroundColor #FAFAFA
+skinparam activity {
+  BackgroundColor #EEF3FF
+  BorderColor #5B6EAE
+  DiamondBackgroundColor #FFF3CD
+  DiamondBorderColor #E6AC00
+}
+title Activity Diagram - Credit Card Application Decision
+
+start
+:Customer submits application;
+:Employee reviews documents;
+if (Documents complete?) then (yes)
+  :Perform credit check;
+  if (Credit score acceptable?) then (yes)
+    :Approve application;
+    :Issue credit card;
+    :Notify customer - Approved;
+  else (no)
+    :Reject application;
+    :Notify customer - Rejected;
+  endif
+else (no)
+  :Request missing documents;
+  :Customer resubmits;
+  :Employee re-reviews;
+  if (Documents complete now?) then (yes)
+    :Perform credit check;
+    :Approve application;
+    :Issue credit card;
+  else (no)
+    :Close application;
+  endif
+endif
+stop
+@enduml
